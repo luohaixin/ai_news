@@ -1,0 +1,64 @@
+# 新闻采集配置
+news_sources:
+  - name: "机器之心"
+    type: "rss"
+    url: "https://www.jiqizhixin.com/rss"
+    category: "ai"
+  - name: "量子位"
+    type: "rss"
+    url: "https://www.qbitai.com/rss"
+    category: "ai"
+  - name: "36氪"
+    type: "rss"
+    url: "https://36kr.com/feed"
+    category: "tech"
+  - name: "虎嗅网"
+    type: "rss"
+    url: "https://www.huxiu.com/rss"
+    category: "tech"
+  - name: "OpenAI Blog"
+    type: "rss"
+    url: "https://openai.com/blog/rss.xml"
+    category: "ai"
+  - name: "Google AI Blog"
+    type: "rss"
+    url: "https://ai.googleblog.com/rss.xml"
+    category: "ai"
+
+# 采集配置
+scraper:
+  max_retries: 3
+  retry_delay: 2
+  timeout: 10
+  user_agent: "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36"
+
+# AI筛选配置
+ai_filter:
+  api_key: "${DEEPSEEK_API_KEY}"
+  model: "deepseek-chat"
+  max_news: 10
+  min_score: 0.7
+  summary_length: 150
+
+# 推送配置
+push:
+  server_chan_key: "${SERVER_CHAN_KEY}"
+  users:
+    - name: "User"
+      openid: "${USER_OPENID}"
+  max_push_per_day: 10
+  retry_interval: 5
+  max_retries: 3
+
+# 定时任务配置
+schedule:
+  hour: 8
+  minute: 0
+  timezone: "Asia/Shanghai"
+
+# 日志配置
+logging:
+  level: "INFO"
+  file: "logs/app.log"
+  max_bytes: 10485760
+  backup_count: 5
